@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
 using ThiGiuaKi.Models;
-using System.Data.Entity;
+using System.Data;
 
 namespace ThiGiuaKi.Controllers
 {
