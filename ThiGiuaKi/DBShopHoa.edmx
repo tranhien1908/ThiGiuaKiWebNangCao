@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="dbSHOPHOAModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tbHOA">
+          <Key>
+            <PropertyRef Name="MAHOA" />
+          </Key>
+          <Property Name="MAHOA" Type="int" Nullable="false" />
+          <Property Name="TENHOA" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="DONVITINH" Type="nvarchar" MaxLength="50" />
+          <Property Name="SOLUONG" Type="int" />
+          <Property Name="DONGIA" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="HINHANH" Type="nvarchar" MaxLength="100" />
+          <Property Name="MOTA" Type="nvarchar(max)" />
+          <Property Name="MALOAI" Type="int" />
+        </EntityType>
+        <EntityType Name="tbNHOM">
+          <Key>
+            <PropertyRef Name="MALOAI" />
+          </Key>
+          <Property Name="MALOAI" Type="int" Nullable="false" />
+          <Property Name="TENLOAI" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__tbHOA__MALOAI__3B75D760">
+          <End Role="tbNHOM" Type="Self.tbNHOM" Multiplicity="0..1" />
+          <End Role="tbHOA" Type="Self.tbHOA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbNHOM">
+              <PropertyRef Name="MALOAI" />
+            </Principal>
+            <Dependent Role="tbHOA">
+              <PropertyRef Name="MALOAI" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="dbSHOPHOAModelStoreContainer">
+          <EntitySet Name="tbHOA" EntityType="Self.tbHOA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbNHOM" EntityType="Self.tbNHOM" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__tbHOA__MALOAI__3B75D760" Association="Self.FK__tbHOA__MALOAI__3B75D760">
+            <End Role="tbNHOM" EntitySet="tbNHOM" />
+            <End Role="tbHOA" EntitySet="tbHOA" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="dbSHOPHOAModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="tbHOA">
+          <Key>
+            <PropertyRef Name="MAHOA" />
+          </Key>
+          <Property Name="MAHOA" Type="Int32" Nullable="false" />
+          <Property Name="TENHOA" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DONVITINH" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SOLUONG" Type="Int32" />
+          <Property Name="DONGIA" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="HINHANH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MOTA" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MALOAI" Type="Int32" />
+          <NavigationProperty Name="tbNHOM" Relationship="Self.FK__tbHOA__MALOAI__3B75D760" FromRole="tbHOA" ToRole="tbNHOM" />
+        </EntityType>
+        <EntityType Name="tbNHOM">
+          <Key>
+            <PropertyRef Name="MALOAI" />
+          </Key>
+          <Property Name="MALOAI" Type="Int32" Nullable="false" />
+          <Property Name="TENLOAI" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="tbHOAs" Relationship="Self.FK__tbHOA__MALOAI__3B75D760" FromRole="tbNHOM" ToRole="tbHOA" />
+        </EntityType>
+        <Association Name="FK__tbHOA__MALOAI__3B75D760">
+          <End Role="tbNHOM" Type="Self.tbNHOM" Multiplicity="0..1" />
+          <End Role="tbHOA" Type="Self.tbHOA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbNHOM">
+              <PropertyRef Name="MALOAI" />
+            </Principal>
+            <Dependent Role="tbHOA">
+              <PropertyRef Name="MALOAI" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="dbSHOPHOAEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tbHOAs" EntityType="Self.tbHOA" />
+          <EntitySet Name="tbNHOMs" EntityType="Self.tbNHOM" />
+          <AssociationSet Name="FK__tbHOA__MALOAI__3B75D760" Association="Self.FK__tbHOA__MALOAI__3B75D760">
+            <End Role="tbNHOM" EntitySet="tbNHOMs" />
+            <End Role="tbHOA" EntitySet="tbHOAs" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="dbSHOPHOAModelStoreContainer" CdmEntityContainer="dbSHOPHOAEntities">
+          <EntitySetMapping Name="tbHOAs">
+            <EntityTypeMapping TypeName="dbSHOPHOAModel.tbHOA">
+              <MappingFragment StoreEntitySet="tbHOA">
+                <ScalarProperty Name="MAHOA" ColumnName="MAHOA" />
+                <ScalarProperty Name="TENHOA" ColumnName="TENHOA" />
+                <ScalarProperty Name="DONVITINH" ColumnName="DONVITINH" />
+                <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+                <ScalarProperty Name="DONGIA" ColumnName="DONGIA" />
+                <ScalarProperty Name="HINHANH" ColumnName="HINHANH" />
+                <ScalarProperty Name="MOTA" ColumnName="MOTA" />
+                <ScalarProperty Name="MALOAI" ColumnName="MALOAI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbNHOMs">
+            <EntityTypeMapping TypeName="dbSHOPHOAModel.tbNHOM">
+              <MappingFragment StoreEntitySet="tbNHOM">
+                <ScalarProperty Name="MALOAI" ColumnName="MALOAI" />
+                <ScalarProperty Name="TENLOAI" ColumnName="TENLOAI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

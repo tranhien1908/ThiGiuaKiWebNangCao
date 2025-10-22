@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="dbSHOPHOAModel1" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="tbHOA">
+    <Key>
+      <PropertyRef Name="MAHOA" />
+    </Key>
+    <Property Name="MAHOA" Type="Int32" Nullable="false" />
+    <Property Name="TENHOA" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DONVITINH" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SOLUONG" Type="Int32" />
+    <Property Name="DONGIA" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="HINHANH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MOTA" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="MALOAI" Type="Int32" />
+    <NavigationProperty Name="tbNHOM" Relationship="Self.FK__tbHOA__MALOAI__3B75D760" FromRole="tbHOA" ToRole="tbNHOM" />
+  </EntityType>
+  <EntityType Name="tbNHOM">
+    <Key>
+      <PropertyRef Name="MALOAI" />
+    </Key>
+    <Property Name="MALOAI" Type="Int32" Nullable="false" />
+    <Property Name="TENLOAI" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="tbHOAs" Relationship="Self.FK__tbHOA__MALOAI__3B75D760" FromRole="tbNHOM" ToRole="tbHOA" />
+  </EntityType>
+  <Association Name="FK__tbHOA__MALOAI__3B75D760">
+    <End Role="tbNHOM" Type="Self.tbNHOM" Multiplicity="0..1" />
+    <End Role="tbHOA" Type="Self.tbHOA" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tbNHOM">
+        <PropertyRef Name="MALOAI" />
+      </Principal>
+      <Dependent Role="tbHOA">
+        <PropertyRef Name="MALOAI" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="dbSHOPHOAEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="tbHOAs" EntityType="Self.tbHOA" />
+    <EntitySet Name="tbNHOMs" EntityType="Self.tbNHOM" />
+    <AssociationSet Name="FK__tbHOA__MALOAI__3B75D760" Association="Self.FK__tbHOA__MALOAI__3B75D760">
+      <End Role="tbNHOM" EntitySet="tbNHOMs" />
+      <End Role="tbHOA" EntitySet="tbHOAs" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,2 @@
+D:\UniversityIT\TuHoc\ThiGiuaKi\ThiGiuaKi\obj\Debug\ThiGiuaKi.csproj.AssemblyReference.cache
+D:\UniversityIT\TuHoc\ThiGiuaKi\ThiGiuaKi\obj\Debug\ThiGiuaKi.csproj.CoreCompileInputs.cache

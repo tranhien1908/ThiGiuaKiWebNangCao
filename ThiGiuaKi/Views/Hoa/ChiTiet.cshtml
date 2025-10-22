@@ -1,0 +1,15 @@
+﻿@model ThiGiuaKi.Models.Hoa
+
+<div class="row">
+	<div class="col-md-6">
+		<img class="img-fluid" src="~/Content/images/@Model.Hinh" alt="@Model.TenHoa" />
+	</div>
+	<div class="col-md-6">
+		<h2>@Model.TenHoa</h2>
+		<p class="lead">Giá: <strong>@Model.Gia.ToString("N0") đ</strong></p>
+		<p>@Model.MoTa</p>
+		<p>
+			<a class="btn btn-secondary" href="@Url.Action("DanhSach", "Hoa", new { maloai = Model.MaLoai })">← Quay lại</a>
+		</p>
+	</div>
+</div>

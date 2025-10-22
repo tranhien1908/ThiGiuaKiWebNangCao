@@ -1,0 +1,15 @@
+﻿@model IEnumerable<ThiGiuaKi.Models.LoaiHoa>
+
+<h2 class="mb-4">Loại hoa</h2>
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-sm-6 col-md-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center justify-content-center">
+                    <a href="@Url.Action("DanhSach", "Hoa", new { maloai = item.MaLoai })" class="stretched-link">@item.TenLoai</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

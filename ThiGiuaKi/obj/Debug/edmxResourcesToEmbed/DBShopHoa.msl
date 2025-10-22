@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="dbSHOPHOAModelStoreContainer" CdmEntityContainer="dbSHOPHOAEntities">
+    <EntitySetMapping Name="tbHOAs">
+      <EntityTypeMapping TypeName="dbSHOPHOAModel.tbHOA">
+        <MappingFragment StoreEntitySet="tbHOA">
+          <ScalarProperty Name="MAHOA" ColumnName="MAHOA" />
+          <ScalarProperty Name="TENHOA" ColumnName="TENHOA" />
+          <ScalarProperty Name="DONVITINH" ColumnName="DONVITINH" />
+          <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+          <ScalarProperty Name="DONGIA" ColumnName="DONGIA" />
+          <ScalarProperty Name="HINHANH" ColumnName="HINHANH" />
+          <ScalarProperty Name="MOTA" ColumnName="MOTA" />
+          <ScalarProperty Name="MALOAI" ColumnName="MALOAI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbNHOMs">
+      <EntityTypeMapping TypeName="dbSHOPHOAModel.tbNHOM">
+        <MappingFragment StoreEntitySet="tbNHOM">
+          <ScalarProperty Name="MALOAI" ColumnName="MALOAI" />
+          <ScalarProperty Name="TENLOAI" ColumnName="TENLOAI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>
